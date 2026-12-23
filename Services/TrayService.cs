@@ -9,6 +9,17 @@ public sealed class TrayService : IDisposable
 {
     private readonly FocusModeService _focusModeService;
     private NotifyIcon? _notifyIcon;
+    private InstalledUpdates.DesktopUpdateService? _updates;
+    private ToolStripMenuItem? _updateItem;
+
+    public void ConfigureUpdates(Func<Task> shutdown)
+    {
+        _updates = new InstalledUpdates.DesktopUpdateService("FocusBuddy", "leesh0829/FocusBuddy",
+            message => System.Windows.MessageBox.Show(message, "FocusBuddy", System.Windows.MessageBoxButton.YesNo) == System.Windows.MessageBoxResult.Yes,
+            message => System.Windows.MessageBox.Show(message, "FocusBuddy"),
+            message => { if (_updateItem is not null) _updateItem.Text = message; }, shutdown);
+        _ = _updates.CheckAsync(false);
+    }
 
     public TrayService(FocusModeService focusModeService)
     {
@@ -20,13 +31,15 @@ public sealed class TrayService : IDisposable
         _notifyIcon = new NotifyIcon
         {
             Text = "FocusBuddy",
-            Icon = SystemIcons.Application,
+            Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!) ?? SystemIcons.Application,
             Visible = true
         };
 
         var menu = new ContextMenuStrip();
         menu.Items.Add("Open Dashboard", null, (_, _) => ShowMainWindow());
         menu.Items.Add("Toggle Focus Mode", null, async (_, _) => await _focusModeService.SetEnabledAsync(!_focusModeService.IsEnabled));
+        _updateItem = new ToolStripMenuItem("업데이트 확인", null, async (_, _) => { if (_updates is not null) await _updates.CheckAsync(true); });
+        menu.Items.Add(_updateItem);
         menu.Items.Add("Exit", null, (_, _) => ExitApp());
         _notifyIcon.ContextMenuStrip = menu;
         _notifyIcon.DoubleClick += (_, _) => ShowMainWindow();
