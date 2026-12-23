@@ -1,0 +1,49 @@
+{
+  "project": "FocusBuddy",
+  "version": 1,
+  "generator": "OpenAI built-in imagegen",
+  "prompt": "Use case: logo-brand. Asset type: final production square app icon, one icon only. Style: beautifully crafted modern app icon, crisp bold illustrated shapes, subtle sculptural depth, restrained soft lighting, high contrast, clean silhouette readable at 32 pixels, polished indie software identity. Composition: square 1:1 canvas, fully opaque colored background filling the entire canvas edge to edge, center the main emblem inside the middle 72 percent, generous consistent safe margin, no outer frame, no presentation mockup. No lettering, no words, no watermark, no tiny details, no collage, no multiple icons. Project context: FocusBuddy. Subject: a friendly round focus timer with a small fresh green leaf growing from its upper right edge, one bold readable hand, representing calm attention and healthy productivity. Palette: deep forest teal background, warm cream timer face, mint and spring green accents.",
+  "scope": "Branding artwork only; no application configuration or runtime changes.",
+  "files": [
+    {
+      "file": "apple-touch-icon.png",
+      "sha256": "8a40476f761918956ab96489917c718c4d3f261b9eedfbef9596f722ff75e78e"
+    },
+    {
+      "file": "icon-16.png",
+      "sha256": "41effd9d3d19bcacac368811dc7ef723788a2b473385a6e7250aa302d32fb83c"
+    },
+    {
+      "file": "icon-192.png",
+      "sha256": "2bf7aee1b0f766b24295d2bd1870dc0a602de90c9f90d04005869a65f9d9c37a"
+    },
+    {
+      "file": "icon-256.png",
+      "sha256": "7fdfeafeb07ab1ab20586cdd43a6c596bc845109573055f672ce3cf38ceba7ca"
+    },
+    {
+      "file": "icon-32.png",
+      "sha256": "d4c58f3f912bcd47e084442063585fd6cc2ade1ce8631fb0634382df7e1c8c11"
+    },
+    {
+      "file": "icon-512.png",
+      "sha256": "7ef177c69849647f208f22c6656710262991084354228fb1bb1ef69db4113572"
+    },
+    {
+      "file": "icon-64.png",
+      "sha256": "00381d65e8be5282d73b8330d743c6586e00986542bea7a64bce52806cda7fc3"
+    },
+    {
+      "file": "icon.ico",
+      "sha256": "bdf144e79566041c0465b5741f8f52d55f723be032898e45664fa49fa4cc8e3e"
+    },
+    {
+      "file": "icon.png",
+      "sha256": "242d9e371fc8f149392b55b7ba55ecff19615866eeec8dfaaf1b304ac70dbc61"
+    },
+    {
+      "file": "source.png",
+      "sha256": "5b5e4c07a9fe937cd03c4870f1c2a2d0ef35a31afec011b9ea046094414410db"
+    }
+  ]
+}
