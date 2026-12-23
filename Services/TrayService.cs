@@ -12,12 +12,12 @@ public sealed class TrayService : IDisposable
     private InstalledUpdates.DesktopUpdateService? _updates;
     private ToolStripMenuItem? _updateItem;
 
-    public void ConfigureUpdates(Func<Task> shutdown)
+    public void ConfigureUpdates(Func<Task> shutdown, Func<Task> prepare)
     {
         _updates = new InstalledUpdates.DesktopUpdateService("FocusBuddy", "leesh0829/FocusBuddy",
             message => System.Windows.MessageBox.Show(message, "FocusBuddy", System.Windows.MessageBoxButton.YesNo) == System.Windows.MessageBoxResult.Yes,
             message => System.Windows.MessageBox.Show(message, "FocusBuddy"),
-            message => { if (_updateItem is not null) _updateItem.Text = message; }, shutdown);
+            message => { if (_updateItem is not null) _updateItem.Text = message; }, shutdown, prepareShutdown: prepare);
         _ = _updates.CheckAsync(false);
     }
 

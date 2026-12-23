@@ -55,11 +55,8 @@ public partial class App : Wpf.Application
 
             var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
             mainWindow.Show();
-            trayService.ConfigureUpdates(async () =>
-            {
-                await trackingService.StopAsync();
-                Shutdown();
-            });
+            trayService.ConfigureUpdates(() => { Shutdown(); return Task.CompletedTask; },
+                async () => await trackingService.StopAsync());
         }
         catch (Exception ex)
         {
