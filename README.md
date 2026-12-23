@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/branding/app-icon-v1/icon-256.png" alt="FocusBuddy icon" width="128" height="128" />
+</p>
+
 # FocusBuddy
 
 > A friendly focus companion that shows where your day actually goes.
