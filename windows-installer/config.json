@@ -1,0 +1,14 @@
+{
+  "id": "FocusBuddy",
+  "name": "FocusBuddy",
+  "applicationId": "FocusBuddy",
+  "repository": "leesh0829/FocusBuddy",
+  "versionSource": "FocusBuddy.csproj",
+  "payload": "publish/FocusBuddy.exe",
+  "icon": "assets/app.ico",
+  "defaults": "Config",
+  "machineScope": false,
+  "output": "publish",
+  "executable": "FocusBuddy.exe",
+  "directory": "FocusBuddy"
+}
